@@ -1,0 +1,29 @@
+{
+  "name": "github-contributor-analysis",
+  "version": "2.0.0",
+  "description": "Enhanced GitHub repository contributor analysis with advanced productivity metrics and per-day averages",
+  "main": "github_contributor_analysis.js",
+  "scripts": {
+    "start": "node github_contributor_analysis.js",
+    "analyze": "node github_contributor_analysis.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "github",
+    "analysis",
+    "contributors",
+    "metrics",
+    "productivity",
+    "pull-requests",
+    "code-review",
+    "developer-metrics"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1"
+  }
+}

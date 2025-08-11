@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Contributor Analysis - NewellBrands/ecom-commercecloud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .insights-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .insights-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .insights-header h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .insights-header .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .insights-header .generation-info {
+            color: #95a5a6;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .insight-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            position: relative;
+        }
+
+        .insight-card.critical { border-left-color: #e74c3c; }
+        .insight-card.warning { border-left-color: #f39c12; }
+        .insight-card.positive { border-left-color: #27ae60; }
+        .insight-card.neutral { border-left-color: #9b59b6; }
+
+        .insight-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .insight-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .insight-content {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .action-item {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .executive-summary {
+            margin-top: 30px;
+        }
+
+        .executive-summary h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .summary-section {
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .summary-section h4 {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .summary-section ul {
+            list-style: none;
+        }
+
+        .summary-section li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .summary-section li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+
+        .controls {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .controls h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .filter-group input, .filter-group select {
+            padding: 8px 12px;
+            border: 2px solid #e0e6ed;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+
+        th.sortable:after {
+            content: " ↕";
+            opacity: 0.5;
+            font-size: 12px;
+        }
+
+        th.sort-asc:after {
+            content: " ↑";
+            opacity: 1;
+            color: #f1c40f;
+        }
+
+        th.sort-desc:after {
+            content: " ↓";
+            opacity: 1;
+            color: #f1c40f;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tr.bot {
+            background-color: #fff3cd;
+        }
+
+        tr.bot:hover {
+            background-color: #ffeaa7;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 GitHub Contributor Analysis</h1>
+            <p>Repository: NewellBrands/ecom-commercecloud | Period: Last 6 months | Generated: 8/11/2025</p>
+        </div>
+
+
+        <div class="insights-section">
+            <div class="insights-header">
+                <h2>📊 Engineering Manager Analysis</h2>
+                <p class="subtitle">Strategic insights and actionable recommendations for team optimization</p>
+                <p class="generation-info">Generated using AI-powered analysis • 8/11/2025, 9:04:11 AM</p>
+            </div>
+            
+            <div class="insights-grid">
+                
+                <div class="insight-card critical">
+                    <div class="insight-icon">📈</div>
+                    <h3>Team Performance & Productivity</h3>
+                    <div class="insight-content">
+                        <think>
+
+Okay, let's start by analyzing the data provided. The team has 25 contributors, but all of them have 0 commits. That's interesting. So, no one has committed anything. Wait, but maybe the data is up to date? Or maybe the period considered is too short. Hmm.
+
+First, looking at the top contributors by commits. All entries from 1 to 9 have 0 commits. So, no one has made any commits. That suggests that either the contributors are new, or there's an issue with the system tracking commits. But since the data is given, we have to work with that.
+
+Let's go through each category one by one.
+                    </div>
+                </div>
+                <div class="insight-card warning">
+                    <div class="insight-icon">🔍</div>
+                    <h3>Code Quality & Review Patterns</h3>
+                    <div class="insight-content">
+                        Team Performance & Productivity:
+Key observation: All contributors have 0 commits. That could mean they're not actively contributing, or the data is stale. But with a team size of 25, productivity seems very low.
+Impact: Low productivity. The team isn't achieving output through commits.
+Actionable: Investigate why commits are zero. Maybe onboarding period, or blockers. Encourage initial contributions with small tasks.
+                    </div>
+                </div>
+                <div class="insight-card positive">
+                    <div class="insight-icon">🤝</div>
+                    <h3>Collaboration & Knowledge Sharing</h3>
+                    <div class="insight-content">
+                        Code Quality & Review Patterns:
+No reviews either. So no one is reviewing code. That's a problem because reviews are part of maintaining code quality.
+Impact: No code quality checks. Mistakes might creep in.
+Action: Implement mandatory code reviews. Maybe Phabricator or similar tools. Peer review is essential.
+                    </div>
+                </div>
+                <div class="insight-card neutral">
+                    <div class="insight-icon">⚠️</div>
+                    <h3>Risk Assessment & Mitigation</h3>
+                    <div class="insight-content">
+                        Collaboration & Knowledge Sharing:
+With everyone not contributing, collaboration is minimal. Knowledge sharing would be lacking.
+Impact: Silos, knowledge not shared.
+Action: Foster collaboration with pair programming, mob sessions, or documentation.
+                    </div>
+                </div>
+                <div class="insight-card info">
+                    <div class="insight-icon">🌱</div>
+                    <h3>Growth & Development Opportunities</h3>
+                    <div class="insight-content">
+                        Risk Assessment & Mitigation:
+High risk if code isn't reviewed. Also, no one is taking responsibility. Maybe burnout if underlying issues.
+Mitigation: Regular stand-ups, risk reviews, cross-training.
+                    </div>
+                </div>
+                <div class="insight-card summary">
+                    <div class="insight-icon">🎯</div>
+                    <h3>Resource Allocation & Planning</h3>
+                    <div class="insight-content">
+                        Growth & Development:
+No activity here. No one is learning if they're not contributing. But maybe new contributors need guidance.
+Action: Set up mentorship programs, code katas, workshops.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h3>🔍 Filter & Search</h3>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="search">Search Username:</label>
+                    <input type="text" id="search" placeholder="Type to search...">
+                </div>
+                <div class="filter-group">
+                    <label for="minCommits">Min Commits:</label>
+                    <input type="number" id="minCommits" min="0" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label for="minPRs">Min PRs:</label>
+                    <input type="number" id="minPRs" min="0" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label for="minActivity">Min Activity %:</label>
+                    <input type="number" id="minActivity" min="0" max="100" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label for="userType">User Type:</label>
+                    <select id="userType">
+                        <option value="all">All Users</option>
+                        <option value="human">Human Only</option>
+                        <option value="bot">Bots Only</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="clear-btn" onclick="clearFilters()">Clear Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="contributorTable">
+                <thead>
+                    <tr>
+                        <th class="sortable" onclick="sortTable('username')">Username</th>
+                        <th class="sortable" onclick="sortTable('activeDays')">Active Days</th>
+                        <th class="sortable" onclick="sortTable('commits')">Commits</th>
+                        <th class="sortable" onclick="sortTable('prsCreated')">PRs</th>
+                        <th class="sortable" onclick="sortTable('prsMerged')">Merged</th>
+                        <th class="sortable" onclick="sortTable('codeReviews')">Reviews</th>
+                        <th class="sortable" onclick="sortTable('totalComments')">Comments</th>
+                        <th class="sortable" onclick="sortTable('avgPrsPerActiveDay')">Avg PR/day</th>
+                        <th class="sortable" onclick="sortTable('avgCommitsPerActiveDay')">Avg Commits/day</th>
+                        <th class="sortable" onclick="sortTable('avgReviewsPerActiveDay')">Avg Reviews/day</th>
+                        <th class="sortable" onclick="sortTable('avgMergesPerActiveDay')">Avg Merges/day</th>
+                        <th class="sortable" onclick="sortTable('avgActiveDaysRatio')">Activity %</th>
+                        <th class="sortable" onclick="sortTable('firstActionDate')">First Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+            <div id="noResults" class="no-results" style="display: none;">
+                No contributors match your current filters.
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalContributors">25</div>
+                    <div class="stat-label">Total Contributors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="visibleContributors">25</div>
+                    <div class="stat-label">Visible Contributors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalCommits">0</div>
+                    <div class="stat-label">Total Commits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalPRs">0</div>
+                    <div class="stat-label">Total PRs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgActivityRate">0%</div>
+                    <div class="stat-label">Avg Activity Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data from JSON report - embedded for offline functionality
+        const reportData = {
+  "generatedAt": "2025-08-11T13:03:38.413Z",
+  "repository": "NewellBrands/ecom-commercecloud",
+  "analysisPeriod": "Last 6 months",
+  "totalContributors": 25,
+  "contributors": [
+    {
+      "username": "github-actions[bot]",
+      "firstActionDate": "2025-06-13T08:16:25.000Z",
+      "lastActionDate": "2025-08-11T12:09:24.000Z",
+      "activeDays": 40,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 73,
+      "prComments": 115,
+      "reviewComments": 159,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 1.22,
+      "avgCommentsPerActiveDay": 4.57,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.667
+    },
+    {
+      "username": "Kkhatter-Deloitte",
+      "firstActionDate": "2025-06-13T08:23:54.000Z",
+      "lastActionDate": "2025-08-08T05:32:19.000Z",
+      "activeDays": 34,
+      "commits": 16,
+      "prsCreated": 3,
+      "prsMerged": 3,
+      "codeReviews": 137,
+      "prComments": 4,
+      "reviewComments": 76,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.05,
+      "avgCommitsPerActiveDay": 0.27,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 2.28,
+      "avgCommentsPerActiveDay": 1.33,
+      "avgMergesPerActiveDay": 0.05,
+      "avgActiveDaysRatio": 0.567
+    },
+    {
+      "username": "KartheekAkunuri",
+      "firstActionDate": "2025-06-13T08:14:39.000Z",
+      "lastActionDate": "2025-08-11T11:34:52.000Z",
+      "activeDays": 26,
+      "commits": 6,
+      "prsCreated": 12,
+      "prsMerged": 12,
+      "codeReviews": 81,
+      "prComments": 1,
+      "reviewComments": 54,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.2,
+      "avgCommitsPerActiveDay": 0.1,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 1.35,
+      "avgCommentsPerActiveDay": 0.92,
+      "avgMergesPerActiveDay": 0.2,
+      "avgActiveDaysRatio": 0.433
+    },
+    {
+      "username": "smrdua",
+      "firstActionDate": "2025-06-19T09:49:30.000Z",
+      "lastActionDate": "2025-08-11T10:28:44.000Z",
+      "activeDays": 29,
+      "commits": 0,
+      "prsCreated": 16,
+      "prsMerged": 15,
+      "codeReviews": 69,
+      "prComments": 0,
+      "reviewComments": 47,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.3,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 1.28,
+      "avgCommentsPerActiveDay": 0.87,
+      "avgMergesPerActiveDay": 0.28,
+      "avgActiveDaysRatio": 0.537
+    },
+    {
+      "username": "rpalleladeloitte",
+      "firstActionDate": "2025-06-13T08:44:08.000Z",
+      "lastActionDate": "2025-08-07T10:11:21.000Z",
+      "activeDays": 21,
+      "commits": 1,
+      "prsCreated": 8,
+      "prsMerged": 8,
+      "codeReviews": 42,
+      "prComments": 4,
+      "reviewComments": 23,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.13,
+      "avgCommitsPerActiveDay": 0.02,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.7,
+      "avgCommentsPerActiveDay": 0.45,
+      "avgMergesPerActiveDay": 0.13,
+      "avgActiveDaysRatio": 0.35
+    },
+    {
+      "username": "jamesrnagle",
+      "firstActionDate": "2025-06-17T14:40:40.000Z",
+      "lastActionDate": "2025-08-11T12:20:18.000Z",
+      "activeDays": 11,
+      "commits": 5,
+      "prsCreated": 3,
+      "prsMerged": 3,
+      "codeReviews": 29,
+      "prComments": 0,
+      "reviewComments": 17,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.05,
+      "avgCommitsPerActiveDay": 0.09,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.53,
+      "avgCommentsPerActiveDay": 0.31,
+      "avgMergesPerActiveDay": 0.05,
+      "avgActiveDaysRatio": 0.2
+    },
+    {
+      "username": "akrey24",
+      "firstActionDate": "2025-06-18T12:53:41.000Z",
+      "lastActionDate": "2025-08-08T12:17:08.000Z",
+      "activeDays": 17,
+      "commits": 14,
+      "prsCreated": 16,
+      "prsMerged": 12,
+      "codeReviews": 9,
+      "prComments": 0,
+      "reviewComments": 9,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.29,
+      "avgCommitsPerActiveDay": 0.25,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.16,
+      "avgCommentsPerActiveDay": 0.16,
+      "avgMergesPerActiveDay": 0.22,
+      "avgActiveDaysRatio": 0.309
+    },
+    {
+      "username": "AkhilNewell",
+      "firstActionDate": "2025-06-13T08:52:04.000Z",
+      "lastActionDate": "2025-08-04T09:31:29.000Z",
+      "activeDays": 13,
+      "commits": 1,
+      "prsCreated": 7,
+      "prsMerged": 7,
+      "codeReviews": 22,
+      "prComments": 0,
+      "reviewComments": 12,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.12,
+      "avgCommitsPerActiveDay": 0.02,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.37,
+      "avgCommentsPerActiveDay": 0.2,
+      "avgMergesPerActiveDay": 0.12,
+      "avgActiveDaysRatio": 0.217
+    },
+    {
+      "username": "manojnewell",
+      "firstActionDate": "2025-06-18T17:31:55.000Z",
+      "lastActionDate": "2025-08-11T12:09:13.000Z",
+      "activeDays": 17,
+      "commits": 5,
+      "prsCreated": 10,
+      "prsMerged": 9,
+      "codeReviews": 21,
+      "prComments": 0,
+      "reviewComments": 4,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.19,
+      "avgCommitsPerActiveDay": 0.09,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.39,
+      "avgCommentsPerActiveDay": 0.07,
+      "avgMergesPerActiveDay": 0.17,
+      "avgActiveDaysRatio": 0.315
+    },
+    {
+      "username": "Eberhizzy",
+      "firstActionDate": "2025-06-17T14:37:11.000Z",
+      "lastActionDate": "2025-08-08T12:17:01.000Z",
+      "activeDays": 17,
+      "commits": 0,
+      "prsCreated": 1,
+      "prsMerged": 1,
+      "codeReviews": 26,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.02,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.47,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.02,
+      "avgActiveDaysRatio": 0.309
+    },
+    {
+      "username": "newellbrands-ci-bot[bot]",
+      "firstActionDate": "2025-07-18T17:50:45.000Z",
+      "lastActionDate": "2025-08-11T12:22:37.000Z",
+      "activeDays": 13,
+      "commits": 25,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 0,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 1.04,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.542
+    },
+    {
+      "username": "bibincv",
+      "firstActionDate": "2025-06-17T14:35:50.000Z",
+      "lastActionDate": "2025-08-11T12:21:59.000Z",
+      "activeDays": 11,
+      "commits": 2,
+      "prsCreated": 7,
+      "prsMerged": 6,
+      "codeReviews": 11,
+      "prComments": 0,
+      "reviewComments": 1,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.13,
+      "avgCommitsPerActiveDay": 0.04,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.2,
+      "avgCommentsPerActiveDay": 0.02,
+      "avgMergesPerActiveDay": 0.11,
+      "avgActiveDaysRatio": 0.2
+    },
+    {
+      "username": "sidsmith",
+      "firstActionDate": "2025-06-13T15:13:27.000Z",
+      "lastActionDate": "2025-08-04T12:51:45.000Z",
+      "activeDays": 12,
+      "commits": 6,
+      "prsCreated": 1,
+      "prsMerged": 1,
+      "codeReviews": 13,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.02,
+      "avgCommitsPerActiveDay": 0.1,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.22,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.02,
+      "avgActiveDaysRatio": 0.203
+    },
+    {
+      "username": "smdua",
+      "firstActionDate": "2025-07-22T08:21:41.000Z",
+      "lastActionDate": "2025-08-07T09:58:45.000Z",
+      "activeDays": 7,
+      "commits": 14,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 0,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0.67,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.333
+    },
+    {
+      "username": "RajeshKumar3NewellBrands",
+      "firstActionDate": "2025-06-13T14:33:10.000Z",
+      "lastActionDate": "2025-08-04T11:40:54.000Z",
+      "activeDays": 12,
+      "commits": 0,
+      "prsCreated": 3,
+      "prsMerged": 3,
+      "codeReviews": 9,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.05,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.15,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.05,
+      "avgActiveDaysRatio": 0.203
+    },
+    {
+      "username": "XX28086",
+      "firstActionDate": "2025-06-17T07:51:58.000Z",
+      "lastActionDate": "2025-06-24T07:47:22.000Z",
+      "activeDays": 4,
+      "commits": 0,
+      "prsCreated": 2,
+      "prsMerged": 2,
+      "codeReviews": 7,
+      "prComments": 0,
+      "reviewComments": 3,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.04,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.13,
+      "avgCommentsPerActiveDay": 0.05,
+      "avgMergesPerActiveDay": 0.04,
+      "avgActiveDaysRatio": 0.071
+    },
+    {
+      "username": "guru-newell",
+      "firstActionDate": "2025-06-19T13:10:00.000Z",
+      "lastActionDate": "2025-08-04T12:51:45.000Z",
+      "activeDays": 8,
+      "commits": 2,
+      "prsCreated": 3,
+      "prsMerged": 3,
+      "codeReviews": 6,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.06,
+      "avgCommitsPerActiveDay": 0.04,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.11,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.06,
+      "avgActiveDaysRatio": 0.151
+    },
+    {
+      "username": "vinaynw",
+      "firstActionDate": "2025-07-02T18:41:27.000Z",
+      "lastActionDate": "2025-08-04T14:48:06.000Z",
+      "activeDays": 8,
+      "commits": 2,
+      "prsCreated": 4,
+      "prsMerged": 4,
+      "codeReviews": 3,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.1,
+      "avgCommitsPerActiveDay": 0.05,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.07,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.1,
+      "avgActiveDaysRatio": 0.2
+    },
+    {
+      "username": "tprahladanew",
+      "firstActionDate": "2025-06-13T14:41:13.000Z",
+      "lastActionDate": "2025-07-31T14:55:55.000Z",
+      "activeDays": 9,
+      "commits": 1,
+      "prsCreated": 3,
+      "prsMerged": 3,
+      "codeReviews": 5,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.05,
+      "avgCommitsPerActiveDay": 0.02,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.08,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.05,
+      "avgActiveDaysRatio": 0.153
+    },
+    {
+      "username": "wiz-inc-83f143bf17[bot]",
+      "firstActionDate": "2025-06-13T09:51:25.000Z",
+      "lastActionDate": "2025-07-22T08:25:41.000Z",
+      "activeDays": 3,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 1,
+      "prComments": 3,
+      "reviewComments": 1,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.02,
+      "avgCommentsPerActiveDay": 0.07,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.05
+    },
+    {
+      "username": "b-douglas",
+      "firstActionDate": "2025-07-25T18:22:35.000Z",
+      "lastActionDate": "2025-07-25T19:30:58.000Z",
+      "activeDays": 1,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 3,
+      "prComments": 0,
+      "reviewComments": 1,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.18,
+      "avgCommentsPerActiveDay": 0.06,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.059
+    },
+    {
+      "username": "shanmugamsenthurarasu01",
+      "firstActionDate": "2025-06-17T20:16:56.000Z",
+      "lastActionDate": "2025-07-17T12:17:14.000Z",
+      "activeDays": 4,
+      "commits": 0,
+      "prsCreated": 1,
+      "prsMerged": 1,
+      "codeReviews": 3,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0.02,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.05,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0.02,
+      "avgActiveDaysRatio": 0.073
+    },
+    {
+      "username": "rrightmyer",
+      "firstActionDate": "2025-07-03T15:56:18.000Z",
+      "lastActionDate": "2025-07-29T00:25:50.000Z",
+      "activeDays": 2,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 2,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.05,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.051
+    },
+    {
+      "username": "ivaiman",
+      "firstActionDate": "2025-06-17T16:02:56.000Z",
+      "lastActionDate": "2025-06-17T16:02:56.000Z",
+      "activeDays": 1,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 1,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.02,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.018
+    },
+    {
+      "username": "tmbridge",
+      "firstActionDate": "2025-06-17T14:39:29.000Z",
+      "lastActionDate": "2025-06-17T14:39:29.000Z",
+      "activeDays": 1,
+      "commits": 0,
+      "prsCreated": 0,
+      "prsMerged": 0,
+      "codeReviews": 1,
+      "prComments": 0,
+      "reviewComments": 0,
+      "totalLinesAdded": 0,
+      "totalLinesDeleted": 0,
+      "totalLinesChanged": 0,
+      "avgPrsPerActiveDay": 0,
+      "avgCommitsPerActiveDay": 0,
+      "avgLocsPerActiveDay": 0,
+      "avgReviewsPerActiveDay": 0.02,
+      "avgCommentsPerActiveDay": 0,
+      "avgMergesPerActiveDay": 0,
+      "avgActiveDaysRatio": 0.018
+    }
+  ]
+};
+
+        let filteredData = [...reportData.contributors];
+        let currentSort = { field: null, direction: null };
+
+        // Add calculated total comments
+        filteredData.forEach(contributor => {
+            contributor.totalComments = contributor.prComments + contributor.reviewComments;
+        });
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString();
+        }
+
+        function formatGeneratedDate(dateString) {
+            return new Date(dateString).toLocaleString();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const noResults = document.getElementById('noResults');
+            
+            if (filteredData.length === 0) {
+                tbody.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            
+            tbody.innerHTML = filteredData.map(contributor => {
+                const isBot = contributor.username.includes('[bot]') || contributor.username.includes('bot');
+                const activityPercentage = contributor.avgActiveDaysRatio ? 
+                    (parseFloat(contributor.avgActiveDaysRatio) * 100).toFixed(1) + '%' : 'N/A';
+                
+                return `
+                    <tr class="${isBot ? 'bot' : ''}">
+                        <td>${contributor.username}</td>
+                        <td>${contributor.activeDays}</td>
+                        <td>${contributor.commits}</td>
+                        <td>${contributor.prsCreated}</td>
+                        <td>${contributor.prsMerged}</td>
+                        <td>${contributor.codeReviews}</td>
+                        <td>${contributor.totalComments}</td>
+                        <td>${contributor.avgPrsPerActiveDay}</td>
+                        <td>${contributor.avgCommitsPerActiveDay}</td>
+                        <td>${contributor.avgReviewsPerActiveDay}</td>
+                        <td>${contributor.avgMergesPerActiveDay}</td>
+                        <td>${activityPercentage}</td>
+                        <td>${formatDate(contributor.firstActionDate)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateStats() {
+            const visibleCount = filteredData.length;
+            const totalCommits = filteredData.reduce((sum, c) => sum + c.commits, 0);
+            const totalPRs = filteredData.reduce((sum, c) => sum + c.prsCreated, 0);
+            const avgActivityRate = filteredData.length > 0 ? 
+                (filteredData.reduce((sum, c) => sum + (parseFloat(c.avgActiveDaysRatio) || 0), 0) / filteredData.length * 100).toFixed(1) : 0;
+
+            document.getElementById('visibleContributors').textContent = visibleCount;
+            document.getElementById('totalCommits').textContent = totalCommits;
+            document.getElementById('totalPRs').textContent = totalPRs;
+            document.getElementById('avgActivityRate').textContent = avgActivityRate + '%';
+        }
+
+        function sortTable(field) {
+            const direction = currentSort.field === field && currentSort.direction === 'asc' ? 'desc' : 'asc';
+            currentSort = { field, direction };
+            
+            // Update header indicators
+            document.querySelectorAll('th').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+            });
+            document.querySelector(`th[onclick="sortTable('${field}')"]`).classList.add(`sort-${direction}`);
+            
+            filteredData.sort((a, b) => {
+                let aVal = a[field];
+                let bVal = b[field];
+                
+                // Handle special cases
+                if (field === 'totalComments') {
+                    aVal = a.prComments + a.reviewComments;
+                    bVal = b.prComments + b.reviewComments;
+                }
+                
+                // Convert to appropriate types for comparison
+                if (typeof aVal === 'string' && !isNaN(Date.parse(aVal))) {
+                    aVal = new Date(aVal);
+                    bVal = new Date(bVal);
+                } else if (typeof aVal === 'string') {
+                    aVal = aVal.toLowerCase();
+                    bVal = bVal.toLowerCase();
+                }
+                
+                if (direction === 'asc') {
+                    return aVal < bVal ? -1 : aVal > bVal ? 1 : 0;
+                } else {
+                    return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
+                }
+            });
+            
+            renderTable();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const minCommits = parseInt(document.getElementById('minCommits').value) || 0;
+            const minPRs = parseInt(document.getElementById('minPRs').value) || 0;
+            const minActivity = parseFloat(document.getElementById('minActivity').value) || 0;
+            const userType = document.getElementById('userType').value;
+            
+            filteredData = reportData.contributors.filter(contributor => {
+                const matchesSearch = contributor.username.toLowerCase().includes(search);
+                const matchesCommits = contributor.commits >= minCommits;
+                const matchesPRs = contributor.prsCreated >= minPRs;
+                const activityPercent = (parseFloat(contributor.avgActiveDaysRatio) || 0) * 100;
+                const matchesActivity = activityPercent >= minActivity;
+                
+                let matchesUserType = true;
+                if (userType === 'human') {
+                    matchesUserType = !contributor.username.includes('[bot]') && !contributor.username.includes('bot');
+                } else if (userType === 'bot') {
+                    matchesUserType = contributor.username.includes('[bot]') || contributor.username.includes('bot');
+                }
+                
+                return matchesSearch && matchesCommits && matchesPRs && matchesActivity && matchesUserType;
+            });
+            
+            // Add calculated total comments
+            filteredData.forEach(contributor => {
+                contributor.totalComments = contributor.prComments + contributor.reviewComments;
+            });
+            
+            renderTable();
+            updateStats();
+        }
+
+        function clearFilters() {
+            document.getElementById('search').value = '';
+            document.getElementById('minCommits').value = '';
+            document.getElementById('minPRs').value = '';
+            document.getElementById('minActivity').value = '';
+            document.getElementById('userType').value = 'all';
+            
+            filteredData = [...reportData.contributors];
+            filteredData.forEach(contributor => {
+                contributor.totalComments = contributor.prComments + contributor.reviewComments;
+            });
+            
+            renderTable();
+            updateStats();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+            updateStats();
+        });
+
+        document.getElementById('search').addEventListener('input', applyFilters);
+        document.getElementById('minCommits').addEventListener('input', applyFilters);
+        document.getElementById('minPRs').addEventListener('input', applyFilters);
+        document.getElementById('minActivity').addEventListener('input', applyFilters);
+        document.getElementById('userType').addEventListener('change', applyFilters);
+    </script>
+</body>
+</html>
